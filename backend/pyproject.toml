@@ -1,0 +1,24 @@
+[project]
+name = "ledgerpay"
+version = "1.0.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "Django==5.2.20", "djangorestframework==3.16.1", "psycopg[binary]==3.2.12",
+    "drf-spectacular==0.29.0", "reportlab==4.4.4", "python-dotenv==1.1.1",
+    "dj-database-url==3.0.1", "drf-spectacular-sidecar==2026.10.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2", "pytest-django==4.11.1", "ruff==0.14.0"]
+
+[tool.setuptools.packages.find]
+include = ["config*", "core*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["core/migrations"]
